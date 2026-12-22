@@ -1,0 +1,256 @@
+{% extends "base.html" %}
+
+{% block title %}
+Investment | AI Financial Advisor
+{% endblock %}
+
+{% block page_title %}
+Investment Portfolio
+{% endblock %}
+
+{% block page_css %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/forms.css') }}">
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/tables.css') }}">
+
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+
+        <h2>Investment Portfolio</h2>
+
+        <p>Track and manage your investments.</p>
+
+    </div>
+
+    <a href="{{ url_for('investment.add_investment') }}"
+       class="btn-primary">
+
+        <i class="fa-solid fa-plus"></i>
+
+        Add Investment
+
+    </a>
+
+</div>
+
+<div class="dashboard-cards">
+
+    <div class="summary-card">
+
+        <h3>Total Invested</h3>
+
+        <h1>₹ {{ summary.invested }}</h1>
+
+    </div>
+
+    <div class="summary-card">
+
+        <h3>Current Value</h3>
+
+        <h1>₹ {{ summary.current }}</h1>
+
+    </div>
+
+    <div class="summary-card">
+
+        <h3>Profit / Loss</h3>
+
+        <h1>
+
+            {% if summary.profit >= 0 %}
+
+                <span style="color:green;">
+
+                    +₹ {{ summary.profit }}
+
+                </span>
+
+            {% else %}
+
+                <span style="color:red;">
+
+                    ₹ {{ summary.profit }}
+
+                </span>
+
+            {% endif %}
+
+        </h1>
+
+    </div>
+
+    <div class="summary-card">
+
+        <h3>Growth</h3>
+
+        <h1>
+
+            {% if summary.percentage >= 0 %}
+
+                <span style="color:green;">
+
+                    {{ summary.percentage }}%
+
+                </span>
+
+            {% else %}
+
+                <span style="color:red;">
+
+                    {{ summary.percentage }}%
+
+                </span>
+
+            {% endif %}
+
+        </h1>
+
+    </div>
+
+</div>
+
+<div class="table-card">
+
+    <div class="table-header">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search Investment..."
+            onkeyup="searchTable()">
+
+    </div>
+
+    <table id="dataTable">
+
+        <thead>
+
+        <tr>
+
+            <th>ID</th>
+
+            <th>Type</th>
+
+            <th>Name</th>
+
+            <th>Invested</th>
+
+            <th>Current</th>
+
+            <th>Date</th>
+
+            <th>Actions</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for investment in investment_list %}
+
+        <tr>
+
+            <td>{{ investment.investment_id }}</td>
+
+            <td>{{ investment.investment_type }}</td>
+
+            <td>{{ investment.investment_name }}</td>
+
+            <td>₹ {{ investment.amount }}</td>
+
+            <td>₹ {{ investment.current_value }}</td>
+
+            <td>{{ investment.investment_date }}</td>
+
+            <td>
+
+                <a href="{{ url_for('investment.edit_investment',
+                investment_id=investment.investment_id) }}"
+                class="edit-btn">
+
+                    <i class="fa-solid fa-pen"></i>
+
+                </a>
+
+                <a href="{{ url_for('investment.delete_investment',
+                investment_id=investment.investment_id) }}"
+                class="delete-btn"
+                onclick="return confirm('Delete investment?')">
+
+                    <i class="fa-solid fa-trash"></i>
+
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+        {% if investment_list|length == 0 %}
+
+        <tr>
+
+            <td colspan="7" class="empty-table">
+
+                No investment records found.
+
+            </td>
+
+        </tr>
+
+        {% endif %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}
+
+{% block js %}
+
+<script>
+
+function searchTable(){
+
+let input=document.getElementById("searchInput");
+
+let filter=input.value.toUpperCase();
+
+let table=document.getElementById("dataTable");
+
+let tr=table.getElementsByTagName("tr");
+
+for(let i=1;i<tr.length;i++){
+
+let td=tr[i].getElementsByTagName("td")[2];
+
+if(td){
+
+let txt=td.textContent||td.innerText;
+
+tr[i].style.display=
+txt.toUpperCase().indexOf(filter)>-1
+? ""
+: "none";
+
+}
+
+}
+
+}
+
+</script>
+
+{% endblock %}

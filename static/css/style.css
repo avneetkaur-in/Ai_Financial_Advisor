@@ -1,0 +1,518 @@
+/*
+==========================================================
+AI Financial Advisor
+Global Styles
+==========================================================
+*/
+
+:root{
+
+    --primary:#2563eb;
+    --primary-dark:#1d4ed8;
+
+    --success:#16a34a;
+    --danger:#dc2626;
+    --warning:#f59e0b;
+
+    --background:#f4f7fc;
+
+    --white:#ffffff;
+
+    --text:#1f2937;
+
+    --sidebar:#0f172a;
+
+    --sidebar-hover:#1e293b;
+
+    --border:#e5e7eb;
+
+    --shadow:0 8px 25px rgba(0,0,0,.08);
+
+    --radius:12px;
+
+}
+
+/* ========================================= */
+
+*{
+
+    margin:0;
+
+    padding:0;
+
+    box-sizing:border-box;
+
+    font-family:'Poppins',sans-serif;
+
+}
+
+/* ========================================= */
+
+body{
+
+    background:var(--background);
+
+    color:var(--text);
+
+}
+
+/* ========================================= */
+
+a{
+
+    text-decoration:none;
+
+    color:inherit;
+
+}
+
+ul{
+
+    list-style:none;
+
+}
+
+/* ========================================= */
+/* Sidebar */
+/* ========================================= */
+
+.sidebar{
+
+    position:fixed;
+
+    left:0;
+
+    top:0;
+
+    width:250px;
+
+    height:100vh;
+
+    background:var(--sidebar);
+
+    color:white;
+
+    padding:25px;
+
+    overflow-y:auto;
+
+}
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    margin-bottom:40px;
+
+}
+
+.logo i{
+
+    font-size:30px;
+
+    color:#60a5fa;
+
+}
+
+.logo h2{
+
+    font-size:24px;
+
+}
+
+.sidebar ul li{
+
+    margin-bottom:12px;
+
+}
+
+.sidebar ul li a{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    padding:14px;
+
+    border-radius:10px;
+
+    transition:.3s;
+
+}
+
+.sidebar ul li a:hover{
+
+    background:var(--sidebar-hover);
+
+}
+
+/* ========================================= */
+/* Main Content */
+/* ========================================= */
+
+.main-content{
+
+    margin-left:250px;
+
+    padding:30px;
+
+}
+
+/* ========================================= */
+/* Topbar */
+/* ========================================= */
+
+.topbar{
+
+    background:white;
+
+    border-radius:var(--radius);
+
+    box-shadow:var(--shadow);
+
+    padding:18px 30px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:30px;
+
+}
+
+.profile{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    font-weight:600;
+
+}
+
+.profile i{
+
+    font-size:28px;
+
+    color:var(--primary);
+
+}
+
+/* ========================================= */
+/* Global Buttons */
+/* ========================================= */
+
+.btn-primary{
+
+    background:var(--primary);
+
+    color:white;
+
+    border:none;
+
+    padding:12px 24px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    font-size:15px;
+
+}
+
+.btn-primary:hover{
+
+    background:var(--primary-dark);
+
+}
+
+/* ========================================= */
+/* Alerts */
+/* ========================================= */
+
+.alert{
+
+    padding:15px;
+
+    border-radius:10px;
+
+    margin-bottom:20px;
+
+    color:white;
+
+}
+
+.success{
+
+    background:var(--success);
+
+}
+
+.danger{
+
+    background:var(--danger);
+
+}
+
+.warning{
+
+    background:var(--warning);
+
+}
+
+/* ========================================= */
+/* Card */
+/* ========================================= */
+
+.card{
+
+    background:white;
+
+    border-radius:var(--radius);
+
+    box-shadow:var(--shadow);
+
+}
+
+/* ========================================= */
+/* Tables */
+/* ========================================= */
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+table th{
+
+    background:var(--primary);
+
+    color:white;
+
+    padding:15px;
+
+}
+
+table td{
+
+    padding:15px;
+
+    border-bottom:1px solid var(--border);
+
+}
+
+/* ========================================= */
+/* Scrollbar */
+/* ========================================= */
+
+::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#bdbdbd;
+
+    border-radius:10px;
+
+}
+
+/* ========================================= */
+/* Animation */
+/* ========================================= */
+
+.card,
+.topbar{
+
+    animation:fadeUp .5s ease;
+
+}
+/* ==========================================
+   AUTH PAGES
+========================================== */
+
+.auth-container{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#f4f7fb;
+    padding:40px;
+}
+
+.auth-card{
+    width:450px;
+    background:white;
+    padding:45px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+.auth-card h1{
+    font-size:48px;
+    font-weight:700;
+    margin-bottom:10px;
+    color:#1e293b;
+}
+
+.auth-card p{
+    color:#64748b;
+    margin-bottom:30px;
+}
+
+/* ==========================================
+   INPUT GROUP
+========================================== */
+
+.input-group{
+    position:relative;
+    margin-bottom:20px;
+}
+
+.input-group i{
+    position:absolute;
+    left:18px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#64748b;
+}
+
+.input-group input{
+    width:100%;
+    height:55px;
+    padding-left:50px;
+    padding-right:50px;
+    border:1px solid #dbe2ea;
+    border-radius:12px;
+    outline:none;
+    font-size:15px;
+}
+
+.input-group input:focus{
+    border-color:#2563eb;
+}
+
+.input-group span{
+    position:absolute;
+    right:18px;
+    top:50%;
+    transform:translateY(-50%);
+    cursor:pointer;
+    color:#64748b;
+}
+
+/* ==========================================
+   BUTTON
+========================================== */
+
+.btn-primary{
+    width:100%;
+    height:55px;
+    border:none;
+    border-radius:12px;
+    background:#2563eb;
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn-primary:hover{
+    background:#1d4ed8;
+}
+
+/* ==========================================
+   TERMS
+========================================== */
+
+.terms{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:20px 0;
+    color:#475569;
+    font-size:14px;
+}
+
+/* ==========================================
+   BOTTOM LINK
+========================================== */
+
+.bottom-link{
+    text-align:center;
+    margin-top:25px;
+    color:#475569;
+}
+
+.bottom-link a{
+    color:#2563eb;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.bottom-link a:hover{
+    text-decoration:underline;
+}
+
+/* ==========================================
+   FLASH MESSAGES
+========================================== */
+
+.alert{
+    padding:12px;
+    border-radius:10px;
+    margin-bottom:20px;
+    font-size:14px;
+}
+
+.alert.success{
+    background:#dcfce7;
+    color:#166534;
+}
+
+.alert.error{
+    background:#fee2e2;
+    color:#991b1b;
+}
+
+.alert.warning{
+    background:#fef3c7;
+    color:#92400e;
+}
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}

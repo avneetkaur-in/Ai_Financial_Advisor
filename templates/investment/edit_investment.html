@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block title %}
+Edit Investment | AI Financial Advisor
+{% endblock %}
+
+{% block page_title %}
+Edit Investment
+{% endblock %}
+
+{% block page_css %}
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/forms.css') }}">
+
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+
+        <h2>Edit Investment</h2>
+
+        <p>Update your investment details.</p>
+
+    </div>
+
+</div>
+
+<div class="form-card">
+
+<form method="POST">
+
+<div class="form-grid">
+
+<div class="form-group">
+
+<label>Investment Type</label>
+
+<select name="investment_type" required>
+
+<option value="Stocks" {% if investment.investment_type=="Stocks" %}selected{% endif %}>Stocks</option>
+
+<option value="Mutual Fund" {% if investment.investment_type=="Mutual Fund" %}selected{% endif %}>Mutual Fund</option>
+
+<option value="Fixed Deposit" {% if investment.investment_type=="Fixed Deposit" %}selected{% endif %}>Fixed Deposit</option>
+
+<option value="Gold" {% if investment.investment_type=="Gold" %}selected{% endif %}>Gold</option>
+
+<option value="Silver" {% if investment.investment_type=="Silver" %}selected{% endif %}>Silver</option>
+
+<option value="Cryptocurrency" {% if investment.investment_type=="Cryptocurrency" %}selected{% endif %}>Cryptocurrency</option>
+
+<option value="SIP" {% if investment.investment_type=="SIP" %}selected{% endif %}>SIP</option>
+
+<option value="PPF" {% if investment.investment_type=="PPF" %}selected{% endif %}>PPF</option>
+
+<option value="NPS" {% if investment.investment_type=="NPS" %}selected{% endif %}>NPS</option>
+
+<option value="Real Estate" {% if investment.investment_type=="Real Estate" %}selected{% endif %}>Real Estate</option>
+
+<option value="Bonds" {% if investment.investment_type=="Bonds" %}selected{% endif %}>Bonds</option>
+
+<option value="ETF" {% if investment.investment_type=="ETF" %}selected{% endif %}>ETF</option>
+
+<option value="Insurance" {% if investment.investment_type=="Insurance" %}selected{% endif %}>Insurance</option>
+
+<option value="Other" {% if investment.investment_type=="Other" %}selected{% endif %}>Other</option>
+
+</select>
+
+</div>
+
+<div class="form-group">
+
+<label>Investment Name</label>
+
+<input
+type="text"
+name="investment_name"
+value="{{ investment.investment_name }}"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>Invested Amount (₹)</label>
+
+<input
+type="number"
+name="amount"
+step="0.01"
+min="1"
+value="{{ investment.amount }}"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>Current Value (₹)</label>
+
+<input
+type="number"
+name="current_value"
+step="0.01"
+min="0"
+value="{{ investment.current_value }}"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>Investment Date</label>
+
+<input
+type="date"
+name="investment_date"
+value="{{ investment.investment_date.strftime('%Y-%m-%d') if investment.investment_date else '' }}"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>Description</label>
+
+<textarea
+name="description"
+rows="4">{{ investment.description }}</textarea>
+
+</div>
+
+</div>
+
+<div class="form-actions">
+
+<button
+type="submit"
+class="btn-primary">
+
+<i class="fa-solid fa-pen-to-square"></i>
+
+Update Investment
+
+</button>
+
+<a
+href="{{ url_for('investment.investment') }}"
+class="btn-secondary">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+Cancel
+
+</a>
+
+</div>
+
+</form>
+
+</div>
+
+{% endblock %}

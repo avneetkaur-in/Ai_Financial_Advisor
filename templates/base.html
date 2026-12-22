@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+
+        {% block title %}
+
+        AI Financial Advisor
+
+        {% endblock %}
+
+    </title>
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Google Fonts -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Global CSS -->
+
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}">
+
+    {% block page_css %}
+
+    {% endblock %}
+
+
+</head>
+
+<body>
+
+    <!-- ===============================
+            Sidebar
+    ================================ -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <i class="fa-solid fa-chart-line"></i>
+
+            <h2>AI Finance</h2>
+
+        </div>
+
+        <ul>
+
+            <li>
+
+                <a href="{{ url_for('dashboard.dashboard') }}">
+
+                    <i class="fa-solid fa-house"></i>
+
+                    Dashboard
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="{{ url_for('income.income') }}">
+
+                    <i class="fa-solid fa-wallet"></i>
+
+                    Income
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="{{ url_for('expense.expense') }}">
+
+                    <i class="fa-solid fa-money-bill-wave"></i>
+
+                    Expense
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="{{ url_for('budget.budget') }}">
+
+                    <i class="fa-solid fa-piggy-bank"></i>
+
+                    Budget
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="{{ url_for('investment.investment') }}">
+
+                    <i class="fa-solid fa-arrow-trend-up"></i>
+
+                    Investment
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="{{ url_for('prediction.prediction') }}">
+
+                    <i class="fa-solid fa-brain"></i>
+
+                    AI Prediction
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="{{ url_for('report.report') }}">
+
+                    <i class="fa-solid fa-chart-pie"></i>
+
+                    Reports
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="{{ url_for('profile.profile') }}">
+
+                    <i class="fa-solid fa-user"></i>
+
+                    Profile
+
+                </a>
+
+            </li>
+
+            
+
+            <li>
+
+                <a href="{{ url_for('auth.logout') }}">
+
+                    <i class="fa-solid fa-right-from-bracket"></i>
+
+                    Logout
+
+                </a>
+
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- ===============================
+            Main Content
+    ================================ -->
+
+    <main class="main-content">
+
+        <!-- Header -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h2>
+
+                    {% block page_title %}
+
+                    Dashboard
+
+                    {% endblock %}
+
+                </h2>
+
+            </div>
+
+            <div class="profile">
+
+                <i class="fa-solid fa-circle-user"></i>
+
+                <span>
+
+                    {{ session.get("user_name","Guest") }}
+
+                </span>
+
+            </div>
+
+        </header>
+
+        <!-- Flash Messages -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+
+                {% for category,message in messages %}
+
+                    <div class="alert {{ category }}">
+
+                        {{ message }}
+
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endwith %}
+
+        <!-- Page Content -->
+
+        {% block content %}
+
+        {% endblock %}
+
+    </main>
+
+    <script src="{{ url_for('static',
+            filename='js/script.js') }}"></script>
+
+    {% block js %}
+
+    {% endblock %}
+
+</body>
+
+</html>

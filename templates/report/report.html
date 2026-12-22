@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}
+Financial Report
+{% endblock %}
+
+{% block page_title %}
+Financial Report
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <h2>Financial Report</h2>
+
+    <p>Your AI generated financial summary.</p>
+
+</div>
+
+<div class="summary-card">
+
+    <h3>Total Income</h3>
+
+    <h2>₹ {{ income }}</h2>
+
+</div>
+
+<div class="summary-card">
+
+    <h3>Total Expense</h3>
+
+    <h2>₹ {{ expense }}</h2>
+
+</div>
+
+<div class="summary-card">
+
+    <h3>Total Investment</h3>
+
+    <h2>₹ {{ investment }}</h2>
+
+</div>
+
+<div class="summary-card">
+
+    <h3>Financial Health Score</h3>
+
+    <h2>{{ prediction.financial_health_score }}</h2>
+
+</div>
+
+<div class="summary-card">
+
+    <h3>AI Prediction</h3>
+
+    <p>{{ prediction.prediction }}</p>
+
+</div>
+
+<div class="summary-card">
+
+    <h3>Recommendation</h3>
+
+    <p>{{ prediction.recommendation }}</p>
+
+</div>
+
+<div class="summary-card">
+
+    <h3>Generated Report</h3>
+
+    <p>{{ report.file_name }}</p>
+
+    <p>Status : {{ report.status }}</p>
+
+    <a
+        href="{{ url_for('report.view_pdf', filename=report.file_name) }}"
+        target="_blank"
+        class="btn-primary">
+
+        View PDF
+
+    </a>
+
+</div>
+
+<hr>
+
+<h2>Financial Chart</h2>
+
+<div style="text-align:center; margin-top:20px;">
+
+    <img
+        src="{{ url_for('static', filename='charts/' + chart) }}"
+        alt="Financial Chart"
+        style="
+            max-width:700px;
+            width:100%;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,.2);
+        ">
+
+</div>
+{% endblock %}

@@ -1,0 +1,324 @@
+/*
+==========================================================
+AI Financial Advisor
+Dashboard Styles
+==========================================================
+*/
+
+/* ==========================================
+Dashboard Container
+========================================== */
+
+.dashboard-container{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:30px;
+
+}
+
+/* ==========================================
+Dashboard Cards
+========================================== */
+
+.cards{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+    gap:25px;
+
+}
+
+.cards .card{
+
+    background:#ffffff;
+
+    border-radius:15px;
+
+    padding:25px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.cards .card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:0 20px 35px rgba(0,0,0,.12);
+
+}
+
+.cards .card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:0;
+
+    width:6px;
+
+    height:100%;
+
+}
+
+/* ==========================================
+Card Colors
+========================================== */
+
+.income::before{
+
+    background:#22c55e;
+
+}
+
+.expense::before{
+
+    background:#ef4444;
+
+}
+
+.budget::before{
+
+    background:#3b82f6;
+
+}
+
+.investment::before{
+
+    background:#8b5cf6;
+
+}
+
+.ai::before{
+
+    background:#f59e0b;
+
+}
+
+/* ==========================================
+Icons
+========================================== */
+
+.cards .card i{
+
+    font-size:34px;
+
+    margin-bottom:18px;
+
+    color:#2563eb;
+
+}
+
+.cards .card h3{
+
+    font-size:17px;
+
+    color:#555;
+
+    margin-bottom:10px;
+
+}
+
+.cards .card h2{
+
+    font-size:30px;
+
+    color:#111827;
+
+}
+
+/* ==========================================
+Charts
+========================================== */
+
+.chart-section{
+
+    display:grid;
+
+    grid-template-columns:2fr 1fr;
+
+    gap:25px;
+
+}
+
+.chart-box{
+
+    background:#fff;
+
+    padding:25px;
+
+    border-radius:15px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.chart-box h3{
+
+    margin-bottom:20px;
+
+    color:#111827;
+
+}
+
+.chart-box canvas{
+
+    width:100% !important;
+
+    height:320px !important;
+
+}
+
+/* ==========================================
+Transactions
+========================================== */
+
+.transactions{
+
+    background:#fff;
+
+    padding:25px;
+
+    border-radius:15px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.transactions h2{
+
+    margin-bottom:20px;
+
+}
+
+.transactions table{
+
+    width:100%;
+
+}
+
+.transactions th{
+
+    background:#2563eb;
+
+}
+
+.transactions tr:hover{
+
+    background:#f5f7fb;
+
+}
+
+/* ==========================================
+Quick Actions
+========================================== */
+
+.quick-actions{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+
+    gap:20px;
+
+}
+
+.action-btn{
+
+    background:#2563eb;
+
+    color:#fff;
+
+    padding:18px;
+
+    text-align:center;
+
+    border-radius:12px;
+
+    transition:.3s;
+
+    font-weight:600;
+
+}
+
+.action-btn i{
+
+    margin-right:10px;
+
+}
+
+.action-btn:hover{
+
+    background:#1d4ed8;
+
+    transform:translateY(-3px);
+
+}
+
+/* ==========================================
+Responsive
+========================================== */
+
+@media(max-width:992px){
+
+    .chart-section{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .main-content{
+
+        margin-left:0;
+
+        padding:20px;
+
+    }
+
+    .sidebar{
+
+        display:none;
+
+    }
+
+    .cards{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+@media(max-width:576px){
+
+    .transactions{
+
+        overflow-x:auto;
+
+    }
+
+    .transactions table{
+
+        min-width:650px;
+
+    }
+
+}

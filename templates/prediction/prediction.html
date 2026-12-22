@@ -1,0 +1,233 @@
+{% extends "base.html" %}
+
+{% block title %}
+AI Prediction | AI Financial Advisor
+{% endblock %}
+
+{% block page_title %}
+AI Financial Prediction
+{% endblock %}
+
+{% block page_css %}
+
+<style>
+
+.ai-container{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+    gap:20px;
+
+    margin-top:30px;
+
+}
+
+.ai-card{
+
+    background:#ffffff;
+
+    border-radius:12px;
+
+    padding:25px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+}
+
+.score-card{
+
+    text-align:center;
+
+}
+
+.score-circle{
+
+    width:180px;
+
+    height:180px;
+
+    border-radius:50%;
+
+    border:12px solid #2563eb;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    margin:auto;
+
+    font-size:42px;
+
+    font-weight:bold;
+
+    color:#2563eb;
+
+}
+
+.summary{
+
+    font-size:18px;
+
+    margin:15px 0;
+
+}
+
+.good{
+
+    color:green;
+
+}
+
+.average{
+
+    color:orange;
+
+}
+
+.poor{
+
+    color:red;
+
+}
+
+</style>
+
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+<div>
+
+<h2>AI Financial Prediction</h2>
+
+<p>Machine Learning Based Financial Analysis</p>
+
+</div>
+
+</div>
+
+<div class="ai-container">
+
+<div class="ai-card score-card">
+
+<h3>Financial Health Score</h3>
+
+<div class="score-circle">
+
+{{ prediction.financial_health_score }}
+
+</div>
+
+</div>
+
+<div class="ai-card">
+
+<h3>Financial Summary</h3>
+
+<p class="summary">
+
+<strong>Total Income:</strong>
+
+₹ {{ prediction.income }}
+
+</p>
+
+<p class="summary">
+
+<strong>Total Expense:</strong>
+
+₹ {{ prediction.expense }}
+
+</p>
+
+<p class="summary">
+
+<strong>Total Investment:</strong>
+
+₹ {{ prediction.investment }}
+
+</p>
+
+<p class="summary">
+
+<strong>Total Savings:</strong>
+
+₹ {{ prediction.savings }}
+
+</p>
+
+</div>
+
+<div class="ai-card">
+
+<h3>Machine Learning Prediction</h3>
+
+<h2>
+
+{{ prediction.prediction }}
+
+</h2>
+
+</div>
+
+<div class="ai-card">
+
+<h3>AI Recommendation</h3>
+
+<p>
+
+{{ prediction.recommendation }}
+
+</p>
+
+</div>
+
+<div class="ai-card">
+
+<h3>Financial Status</h3>
+
+{% if prediction.financial_health_score >= 85 %}
+
+<h2 class="good">
+
+Excellent
+
+</h2>
+
+{% elif prediction.financial_health_score >= 70 %}
+
+<h2 class="good">
+
+Good
+
+</h2>
+
+{% elif prediction.financial_health_score >= 50 %}
+
+<h2 class="average">
+
+Average
+
+</h2>
+
+{% else %}
+
+<h2 class="poor">
+
+Poor
+
+</h2>
+
+{% endif %}
+
+</div>
+
+</div>
+
+{% endblock %}

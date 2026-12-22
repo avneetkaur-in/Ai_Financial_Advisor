@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block title %}
+Income | AI Financial Advisor
+{% endblock %}
+
+{% block page_title %}
+Income Management
+{% endblock %}
+
+{% block page_css %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/forms.css') }}">
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/tables.css') }}">
+
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+
+        <h2>Income Records</h2>
+
+        <p>Manage all your income sources.</p>
+
+    </div>
+
+    <a href="{{ url_for('income.add_income') }}"
+       class="btn-primary">
+
+        <i class="fa-solid fa-plus"></i>
+
+        Add Income
+
+    </a>
+
+</div>
+
+<div class="summary-card">
+
+    <h3>Total Income</h3>
+
+    <h1>₹ {{ total_income }}</h1>
+
+</div>
+
+<div class="table-card">
+
+    <div class="table-header">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search income..."
+            onkeyup="searchTable()">
+
+    </div>
+
+    <table id="dataTable">
+
+        <thead>
+
+        <tr>
+
+            <th>ID</th>
+
+            <th>Source</th>
+
+            <th>Amount</th>
+
+            <th>Date</th>
+
+            <th>Description</th>
+
+            <th>Actions</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for income in income_list %}
+
+        <tr>
+
+            <td>{{ income.income_id }}</td>
+
+            <td>{{ income.source }}</td>
+
+            <td>₹ {{ income.amount }}</td>
+
+            <td>{{ income.income_date }}</td>
+
+            <td>{{ income.description }}</td>
+
+            <td>
+
+                <a href="{{ url_for('income.edit_income',
+                                    income_id=income.income_id) }}"
+                   class="edit-btn">
+
+                    <i class="fa-solid fa-pen"></i>
+
+                </a>
+
+                <a href="{{ url_for('income.delete_income',
+                                    income_id=income.income_id) }}"
+                   class="delete-btn"
+                   onclick="return confirm('Delete this income record?')">
+
+                    <i class="fa-solid fa-trash"></i>
+
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}
+
+{% block js %}
+
+<script>
+
+function searchTable(){
+
+let input=document.getElementById("searchInput");
+
+let filter=input.value.toUpperCase();
+
+let table=document.getElementById("dataTable");
+
+let tr=table.getElementsByTagName("tr");
+
+for(let i=1;i<tr.length;i++){
+
+let td=tr[i].getElementsByTagName("td")[1];
+
+if(td){
+
+let txt=td.textContent||td.innerText;
+
+tr[i].style.display=
+txt.toUpperCase().indexOf(filter)>-1?
+"": "none";
+
+}
+
+}
+
+}
+
+</script>
+
+{% endblock %}

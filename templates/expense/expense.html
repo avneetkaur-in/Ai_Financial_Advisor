@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+
+{% block title %}
+Expense | AI Financial Advisor
+{% endblock %}
+
+{% block page_title %}
+Expense Management
+{% endblock %}
+
+{% block page_css %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/forms.css') }}">
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/tables.css') }}">
+
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+
+        <h2>Expense Records</h2>
+
+        <p>Manage all your expenses.</p>
+
+    </div>
+
+    <a href="{{ url_for('expense.add_expense') }}"
+       class="btn-primary">
+
+        <i class="fa-solid fa-plus"></i>
+
+        Add Expense
+
+    </a>
+
+</div>
+
+<div class="summary-card">
+
+    <h3>Total Expenses</h3>
+
+    <h1>₹ {{ total_expenses }}</h1>
+
+</div>
+
+<div class="table-card">
+
+    <div class="table-header">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search expenses..."
+            onkeyup="searchTable()">
+
+    </div>
+
+    <table id="dataTable">
+
+        <thead>
+
+            <tr>
+
+                <th>ID</th>
+
+                <th>Category</th>
+
+                <th>Amount</th>
+
+                <th>Date</th>
+
+                <th>Description</th>
+
+                <th>Actions</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for expense in expense_list %}
+
+            <tr>
+
+                <td>{{ expense.expense_id }}</td>
+
+                <td>{{ expense.category }}</td>
+
+                <td>₹ {{ expense.amount }}</td>
+
+                <td>{{ expense.expense_date }}</td>
+
+                <td>{{ expense.description }}</td>
+
+                <td>
+
+                    <a href="{{ url_for('expense.edit_expense',
+                                        expense_id=expense.expense_id) }}"
+                       class="edit-btn">
+
+                        <i class="fa-solid fa-pen"></i>
+
+                    </a>
+
+                    <a href="{{ url_for('expense.delete_expense',
+                                        expense_id=expense.expense_id) }}"
+                       class="delete-btn"
+                       onclick="return confirm('Delete this expense record?')">
+
+                        <i class="fa-solid fa-trash"></i>
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+        {% endfor %}
+
+        {% if expense_list|length == 0 %}
+
+            <tr>
+
+                <td colspan="6" class="empty-table">
+
+                    No expense records found.
+
+                </td>
+
+            </tr>
+
+        {% endif %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}
+
+{% block js %}
+
+<script>
+
+function searchTable(){
+
+    let input=document.getElementById("searchInput");
+
+    let filter=input.value.toUpperCase();
+
+    let table=document.getElementById("dataTable");
+
+    let tr=table.getElementsByTagName("tr");
+
+    for(let i=1;i<tr.length;i++){
+
+        let td=tr[i].getElementsByTagName("td")[1];
+
+        if(td){
+
+            let txt=td.textContent||td.innerText;
+
+            tr[i].style.display=
+                txt.toUpperCase().indexOf(filter)>-1
+                ? ""
+                : "none";
+        }
+
+    }
+
+}
+
+</script>
+
+{% endblock %}

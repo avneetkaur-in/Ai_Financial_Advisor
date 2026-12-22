@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}
+Profile
+{% endblock %}
+
+{% block page_title %}
+My Profile
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+<h2>User Profile</h2>
+
+<a href="{{ url_for('profile.edit_profile') }}"
+class="btn-primary">
+
+Edit Profile
+
+</a>
+
+</div>
+
+<div class="summary-card">
+
+<h3>Name</h3>
+
+<p>{{ profile.full_name }}</p>
+
+</div>
+
+<div class="summary-card">
+
+<h3>Email</h3>
+
+<p>{{ profile.email }}</p>
+
+</div>
+
+<div class="summary-card">
+
+<h3>Phone</h3>
+
+<p>{{ profile.phone }}</p>
+
+</div>
+
+<div class="summary-card">
+
+<h3>Gender</h3>
+
+<p>{{ profile.gender }}</p>
+
+</div>
+
+<div class="summary-card">
+
+<h3>Date of Birth</h3>
+
+<p>{{ profile.date_of_birth }}</p>
+
+</div>
+
+<div class="summary-card">
+
+<h3>Occupation</h3>
+
+<p>{{ profile.occupation }}</p>
+
+</div>
+
+<div class="summary-card">
+
+<h3>Annual Income</h3>
+
+<p>₹ {{ profile.annual_income }}</p>
+
+</div>
+
+<div class="summary-card">
+
+<h3>Location</h3>
+
+<p>
+
+{{ profile.city }},
+
+{{ profile.state }},
+
+{{ profile.country }}
+
+</p>
+
+</div>
+
+{% endblock %}

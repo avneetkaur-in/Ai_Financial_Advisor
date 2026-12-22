@@ -1,0 +1,237 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard | AI Financial Advisor
+{% endblock %}
+
+{% block page_title %}
+Dashboard
+{% endblock %}
+{% block page_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+{% endblock %}
+{% block content %}
+
+<div class="dashboard-container">
+
+    <!-- ==============================
+            Dashboard Cards
+    =============================== -->
+
+    <div class="cards">
+
+        <div class="card income">
+
+            <i class="fa-solid fa-wallet"></i>
+
+            <h3>Total Income</h3>
+
+            <h2>₹ {{ summary.total_income }}</h2>
+
+        </div>
+
+        <div class="card expense">
+
+            <i class="fa-solid fa-money-bill-wave"></i>
+
+            <h3>Total Expense</h3>
+
+            <h2>₹ {{ summary.total_expense }}</h2>
+
+        </div>
+
+        <div class="card budget">
+
+            <i class="fa-solid fa-piggy-bank"></i>
+
+            <h3>Remaining Budget</h3>
+
+            <h2>₹ {{ summary.remaining_budget }}</h2>
+
+        </div>
+
+        <div class="card investment">
+
+            <i class="fa-solid fa-arrow-trend-up"></i>
+
+            <h3>Total Investment</h3>
+
+            <h2>₹ {{ summary.total_investment }}</h2>
+
+        </div>
+
+        <div class="card ai">
+
+            <i class="fa-solid fa-brain"></i>
+
+            <h3>AI Financial Score</h3>
+
+            <h2>{{ summary.financial_health }}%</h2>
+
+        </div>
+
+    </div>
+
+    <!-- ==============================
+            Charts
+    =============================== -->
+
+    <div class="chart-section">
+
+        <div class="chart-box">
+
+            <h3>Monthly Expense Analysis</h3>
+
+            <canvas id="expenseChart"></canvas>
+
+        </div>
+
+        <div class="chart-box">
+
+            <h3>Expense Categories</h3>
+
+            <canvas id="pieChart"></canvas>
+
+        </div>
+
+    </div>
+
+    <!-- ==============================
+            Recent Transactions
+    =============================== -->
+
+    <div class="transactions">
+
+        <h2>
+
+            Recent Transactions
+
+        </h2>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Title</th>
+
+                    <th>Amount</th>
+
+                    <th>Date</th>
+
+                    <th>Type</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for transaction in transactions %}
+
+                <tr>
+
+                    <td>{{ transaction.title }}</td>
+
+                    <td>₹ {{ transaction.amount }}</td>
+
+                    <td>{{ transaction.date }}</td>
+
+                    <td>{{ transaction.type }}</td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- ==============================
+            Quick Actions
+    =============================== -->
+
+    <div class="quick-actions">
+
+    <a href="{{ url_for('income.add_income') }}" class="action-btn">
+        <i class="fa-solid fa-plus"></i>
+        Add Income
+    </a>
+
+    <a href="{{ url_for('expense.add_expense') }}" class="action-btn">
+        <i class="fa-solid fa-minus"></i>
+        Add Expense
+    </a>
+
+    <a href="{{ url_for('report.report') }}" class="action-btn">
+        <i class="fa-solid fa-chart-column"></i>
+        View Reports
+    </a>
+
+    <a href="{{ url_for('prediction.prediction') }}" class="action-btn">
+        <i class="fa-solid fa-robot"></i>
+        AI Prediction
+    </a>
+
+</div>
+
+</div>
+
+{% endblock %}
+
+{% block js %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const expenseChart = document.getElementById("expenseChart");
+
+new Chart(expenseChart,{
+
+type:"bar",
+
+data:{
+
+labels:["Jan","Feb","Mar","Apr","May","Jun"],
+
+datasets:[{
+
+label:"Expenses",
+
+data:[12000,10000,9000,14000,11000,13000]
+
+}]
+
+}
+
+});
+
+const pieChart=document.getElementById("pieChart");
+
+new Chart(pieChart,{
+
+type:"pie",
+
+data:{
+
+labels:["Food","Travel","Shopping","Bills"],
+
+datasets:[{
+
+data:[30,20,25,25]
+
+}]
+
+}
+
+});
+
+</script>
+{% endblock %}
+

@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+
+{% block title %}
+Edit Budget | AI Financial Advisor
+{% endblock %}
+
+{% block page_title %}
+Edit Budget
+{% endblock %}
+
+{% block page_css %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/forms.css') }}">
+
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+
+        <h2>Edit Monthly Budget</h2>
+
+        <p>Update your monthly budget details.</p>
+
+    </div>
+
+</div>
+
+<div class="form-card">
+
+    <form method="POST">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label>Category</label>
+
+                <select name="category" required>
+
+                    <option value="Food" {% if budget.category=="Food" %}selected{% endif %}>Food</option>
+
+                    <option value="Transport" {% if budget.category=="Transport" %}selected{% endif %}>Transport</option>
+
+                    <option value="Shopping" {% if budget.category=="Shopping" %}selected{% endif %}>Shopping</option>
+
+                    <option value="Bills" {% if budget.category=="Bills" %}selected{% endif %}>Bills</option>
+
+                    <option value="Healthcare" {% if budget.category=="Healthcare" %}selected{% endif %}>Healthcare</option>
+
+                    <option value="Education" {% if budget.category=="Education" %}selected{% endif %}>Education</option>
+
+                    <option value="Entertainment" {% if budget.category=="Entertainment" %}selected{% endif %}>Entertainment</option>
+
+                    <option value="Travel" {% if budget.category=="Travel" %}selected{% endif %}>Travel</option>
+
+                    <option value="Investment" {% if budget.category=="Investment" %}selected{% endif %}>Investment</option>
+
+                    <option value="Insurance" {% if budget.category=="Insurance" %}selected{% endif %}>Insurance</option>
+
+                    <option value="Rent" {% if budget.category=="Rent" %}selected{% endif %}>Rent</option>
+
+                    <option value="EMI" {% if budget.category=="EMI" %}selected{% endif %}>EMI</option>
+
+                    <option value="Other" {% if budget.category=="Other" %}selected{% endif %}>Other</option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Monthly Budget (₹)</label>
+
+                <input
+                    type="number"
+                    name="monthly_limit"
+                    min="1"
+                    step="0.01"
+                    value="{{ budget.monthly_limit }}"
+                    required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Month</label>
+
+                <select name="month" required>
+
+                    <option value="January" {% if budget.month=="January" %}selected{% endif %}>January</option>
+
+                    <option value="February" {% if budget.month=="February" %}selected{% endif %}>February</option>
+
+                    <option value="March" {% if budget.month=="March" %}selected{% endif %}>March</option>
+
+                    <option value="April" {% if budget.month=="April" %}selected{% endif %}>April</option>
+
+                    <option value="May" {% if budget.month=="May" %}selected{% endif %}>May</option>
+
+                    <option value="June" {% if budget.month=="June" %}selected{% endif %}>June</option>
+
+                    <option value="July" {% if budget.month=="July" %}selected{% endif %}>July</option>
+
+                    <option value="August" {% if budget.month=="August" %}selected{% endif %}>August</option>
+
+                    <option value="September" {% if budget.month=="September" %}selected{% endif %}>September</option>
+
+                    <option value="October" {% if budget.month=="October" %}selected{% endif %}>October</option>
+
+                    <option value="November" {% if budget.month=="November" %}selected{% endif %}>November</option>
+
+                    <option value="December" {% if budget.month=="December" %}selected{% endif %}>December</option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Year</label>
+
+                <input
+                    type="number"
+                    name="year"
+                    min="2025"
+                    max="2100"
+                    value="{{ budget.year }}"
+                    required>
+
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+
+            <button
+                type="submit"
+                class="btn-primary">
+
+                <i class="fa-solid fa-pen-to-square"></i>
+
+                Update Budget
+
+            </button>
+
+            <a
+                href="{{ url_for('budget.budget') }}"
+                class="btn-secondary">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Cancel
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

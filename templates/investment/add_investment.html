@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block title %}
+Add Investment | AI Financial Advisor
+{% endblock %}
+
+{% block page_title %}
+Add Investment
+{% endblock %}
+
+{% block page_css %}
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/forms.css') }}">
+
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+
+        <h2>Add New Investment</h2>
+
+        <p>Record your investment details.</p>
+
+    </div>
+
+</div>
+
+<div class="form-card">
+
+<form method="POST">
+
+<div class="form-grid">
+
+<div class="form-group">
+
+<label>Investment Type</label>
+
+<select name="investment_type" required>
+
+<option value="">Select Type</option>
+
+<option>Stocks</option>
+
+<option>Mutual Fund</option>
+
+<option>Fixed Deposit</option>
+
+<option>Gold</option>
+
+<option>Silver</option>
+
+<option>Cryptocurrency</option>
+
+<option>SIP</option>
+
+<option>PPF</option>
+
+<option>NPS</option>
+
+<option>Real Estate</option>
+
+<option>Bonds</option>
+
+<option>ETF</option>
+
+<option>Insurance</option>
+
+<option>Other</option>
+
+</select>
+
+</div>
+
+<div class="form-group">
+
+<label>Investment Name</label>
+
+<input
+type="text"
+name="investment_name"
+placeholder="Example: SBI Bluechip Fund"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>Invested Amount (₹)</label>
+
+<input
+type="number"
+name="amount"
+step="0.01"
+min="1"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>Current Value (₹)</label>
+
+<input
+type="number"
+name="current_value"
+step="0.01"
+min="0"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>Investment Date</label>
+
+<input
+type="date"
+name="investment_date"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>Description</label>
+
+<textarea
+name="description"
+rows="4"
+placeholder="Optional"></textarea>
+
+</div>
+
+</div>
+
+<div class="form-actions">
+
+<button
+type="submit"
+class="btn-primary">
+
+<i class="fa-solid fa-floppy-disk"></i>
+
+Save Investment
+
+</button>
+
+<a
+href="{{ url_for('investment.investment') }}"
+class="btn-secondary">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+Cancel
+
+</a>
+
+</div>
+
+</form>
+
+</div>
+
+{% endblock %}

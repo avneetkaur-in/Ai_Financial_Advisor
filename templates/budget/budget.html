@@ -1,0 +1,324 @@
+{% extends "base.html" %}
+
+{% block title %}
+Budget | AI Financial Advisor
+{% endblock %}
+
+{% block page_title %}
+Budget Management
+{% endblock %}
+
+{% block page_css %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/forms.css') }}">
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/tables.css') }}">
+
+<style>
+
+.progress{
+
+    width:100%;
+
+    height:10px;
+
+    background:#e5e7eb;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+}
+
+.progress-bar{
+
+    height:100%;
+
+    background:#2563eb;
+
+}
+
+.progress-danger{
+
+    background:#dc2626;
+
+}
+
+.utilization-box{
+
+    margin-top:40px;
+
+}
+
+.utilization-card{
+
+    background:#ffffff;
+
+    padding:20px;
+
+    margin-bottom:20px;
+
+    border-radius:12px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+}
+
+.utilization-card h4{
+
+    margin-bottom:12px;
+
+}
+
+.status{
+
+    margin-top:10px;
+
+    font-weight:600;
+
+}
+
+.status.success{
+
+    color:#15803d;
+
+}
+
+.status.danger{
+
+    color:#dc2626;
+
+}
+
+</style>
+
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+
+        <h2>Budget Management</h2>
+
+        <p>Track your monthly budgets and spending.</p>
+
+    </div>
+
+    <a href="{{ url_for('budget.add_budget') }}"
+       class="btn-primary">
+
+        <i class="fa-solid fa-plus"></i>
+
+        Add Budget
+
+    </a>
+
+</div>
+
+<div class="summary-card">
+
+    <h3>Total Monthly Budget</h3>
+
+    <h1>₹ {{ total_budget }}</h1>
+
+</div>
+
+<div class="table-card">
+
+    <div class="table-header">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search budget..."
+            onkeyup="searchTable()">
+
+    </div>
+
+    <table id="dataTable">
+
+        <thead>
+
+            <tr>
+
+                <th>ID</th>
+
+                <th>Category</th>
+
+                <th>Budget</th>
+
+                <th>Month</th>
+
+                <th>Year</th>
+
+                <th>Actions</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for budget in budget_list %}
+
+            <tr>
+
+                <td>{{ budget.budget_id }}</td>
+
+                <td>{{ budget.category }}</td>
+
+                <td>₹ {{ budget.monthly_limit }}</td>
+
+                <td>{{ budget.month }}</td>
+
+                <td>{{ budget.year }}</td>
+
+                <td>
+
+                    <a href="{{ url_for('budget.edit_budget',
+                                        budget_id=budget.budget_id) }}"
+                       class="edit-btn">
+
+                        <i class="fa-solid fa-pen"></i>
+
+                    </a>
+
+                    <a href="{{ url_for('budget.delete_budget',
+                                        budget_id=budget.budget_id) }}"
+                       class="delete-btn"
+                       onclick="return confirm('Delete this budget?')">
+
+                        <i class="fa-solid fa-trash"></i>
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+        {% endfor %}
+
+        {% if budget_list|length == 0 %}
+
+            <tr>
+
+                <td colspan="6" class="empty-table">
+
+                    No budget records found.
+
+                </td>
+
+            </tr>
+
+        {% endif %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<div class="utilization-box">
+
+<h2 style="margin-bottom:20px;">Budget Utilization</h2>
+
+{% for item in utilization %}
+
+<div class="utilization-card">
+
+<h4>{{ item.category }}</h4>
+
+<p>
+
+Budget:
+<strong>₹ {{ item.budget }}</strong>
+
+&nbsp;&nbsp;
+
+Spent:
+<strong>₹ {{ item.spent }}</strong>
+
+</p>
+
+<div class="progress">
+
+
+
+
+
+</div>
+
+<p style="margin-top:10px;">
+
+{{ item.percentage }}%
+
+Used
+
+</p>
+
+{% if item.status=="Exceeded" %}
+
+<p class="status danger">
+
+🚨 Budget Exceeded
+
+</p>
+
+{% else %}
+
+<p class="status success">
+
+✅ Within Budget
+
+</p>
+
+{% endif %}
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}
+
+{% block js %}
+
+<script>
+
+function searchTable(){
+
+let input=document.getElementById("searchInput");
+
+let filter=input.value.toUpperCase();
+
+let table=document.getElementById("dataTable");
+
+let tr=table.getElementsByTagName("tr");
+
+for(let i=1;i<tr.length;i++){
+
+let td=tr[i].getElementsByTagName("td")[1];
+
+if(td){
+
+let txt=td.textContent||td.innerText;
+
+tr[i].style.display=
+txt.toUpperCase().indexOf(filter)>-1
+? ""
+: "none";
+
+}
+
+}
+
+}
+
+</script>
+
+{% endblock %}
